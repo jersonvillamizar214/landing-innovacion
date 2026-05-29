@@ -274,6 +274,6 @@ export const certifications = [
 export const liveMetrics = [
   { key: "solar", label: "Generación solar hoy", value: "1.42", unit: "MWh", icon: Sun },
   { key: "iot", label: "Sensores IoT activos", value: "1,284", unit: "", icon: Radio },
-  { key: "uptime", label: "Disponibilidad", value: "99.97", unit: "%", icon: Gauge },
+  { key: "uptime", label: "Disponibilidad", value: "99.99", unit: "%", icon: Gauge },
   { key: "team", label: "Profesionales", value: "20", unit: "+", icon: Users },
 ];
