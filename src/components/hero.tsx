@@ -1,112 +1,103 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
-import { LiveDashboard } from "./live-dashboard";
+import { ArrowRight } from "lucide-react";
+import { liveMetrics } from "@/lib/data";
 
 export function Hero() {
   return (
-    <section id="top" className="relative pt-32 pb-20 overflow-hidden">
-      {/* Animated background */}
-      <div className="absolute inset-0 -z-10 bg-grid bg-radial-fade" />
-      <div className="absolute left-1/2 -top-40 -z-10 -translate-x-1/2 h-[600px] w-[1000px] rounded-full bg-accent/20 blur-3xl opacity-40" />
-      <div className="absolute right-0 top-1/3 -z-10 h-[400px] w-[400px] rounded-full bg-renewable/10 blur-3xl" />
+    <section id="top" className="relative pt-36 pb-20 sm:pt-44 sm:pb-28">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Eyebrow */}
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground"
+        >
+          <span className="rule w-8" />
+          Área de Innovación y Desarrollo · Copower
+        </motion.div>
 
-      <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        {/* Left column */}
-        <div>
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card/50 backdrop-blur px-3 py-1 text-xs font-mono text-muted-foreground"
-          >
-            <Sparkles className="h-3 w-3 text-accent" />
-            <span>Área de Innovación y Desarrollo · Copower</span>
-          </motion.div>
+        {/* Titular editorial grande */}
+        <motion.h1
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.05 }}
+          className="mt-6 font-display font-semibold tracking-tight leading-[1.04] text-balance text-5xl sm:text-6xl lg:text-7xl max-w-4xl"
+        >
+          Innovación que{" "}
+          <span className="text-accent">se demuestra</span>, no que se promete.
+        </motion.h1>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.05 }}
-            className="mt-5 font-display text-balance text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05]"
-          >
-            Innovación que conecta{" "}
-            <span className="bg-gradient-to-r from-accent to-renewable bg-clip-text text-transparent">
-              tecnología, energía y datos
-            </span>{" "}
-            en tiempo real.
-          </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-muted-foreground text-pretty"
+        >
+          Somos más de 20 profesionales que resuelven retos reales con software,
+          IoT, inteligencia artificial, analítica en vivo y energía solar.
+          Cada proyecto cierra con un número, no con una presentación.
+        </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="mt-6 text-pretty text-lg text-muted-foreground max-w-xl"
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.25 }}
+          className="mt-9 flex flex-wrap items-center gap-3"
+        >
+          <a
+            href="#contacto"
+            className="group inline-flex items-center gap-2 rounded-full bg-foreground text-background px-6 py-3 text-sm font-medium hover:opacity-90 transition"
           >
-            Somos un equipo de{" "}
-            <strong className="text-foreground font-semibold">
-              más de 20 profesionales certificados
-            </strong>{" "}
-            ejecutando planes integrales en tecnologías de la información, IoT,
-            inteligencia artificial, analítica en tiempo real y energías
-            renovables.
-          </motion.p>
+            Hablemos de tu proyecto
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </a>
+          <a
+            href="#casos"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium hover:border-foreground/30 transition"
+          >
+            Ver casos de éxito
+          </a>
+        </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.25 }}
-            className="mt-8 flex flex-wrap items-center gap-3"
-          >
-            <a
-              href="#contacto"
-              className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-3 text-sm font-medium hover:opacity-90 transition group"
-            >
-              Hablemos de tu proyecto
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </a>
-            <a
-              href="#capacidades"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/50 backdrop-blur px-5 py-3 text-sm font-medium hover:border-accent/50 transition"
-            >
-              Conoce nuestras capacidades
-            </a>
-          </motion.div>
-
-          {/* Mini stats */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-10 grid grid-cols-3 gap-6 max-w-lg"
-          >
-            {[
-              { v: "20+", l: "Profesionales certificados" },
-              { v: "5", l: "Líneas tecnológicas" },
-              { v: "24/7", l: "Operación en tiempo real" },
-            ].map((s) => (
-              <div key={s.l}>
-                <div className="font-display text-3xl font-semibold text-foreground">
-                  {s.v}
+        {/* Panel de datos claro — claridad, no adorno */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.35 }}
+          className="mt-16 rounded-2xl border border-border bg-card overflow-hidden"
+        >
+          <div className="flex items-center justify-between px-5 py-3 border-b border-border">
+            <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              Operación en cifras
+            </span>
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
+              <span className="h-1.5 w-1.5 rounded-full bg-live animate-live" />
+              Datos en vivo
+            </span>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-border">
+            {liveMetrics.map((m) => (
+              <div key={m.key} className="p-5 sm:p-6">
+                <m.icon className="h-4 w-4 text-muted-foreground" />
+                <div className="mt-4 flex items-baseline gap-1">
+                  <span className="font-display text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums">
+                    {m.value}
+                  </span>
+                  {m.unit && (
+                    <span className="text-base font-medium text-muted-foreground">
+                      {m.unit}
+                    </span>
+                  )}
                 </div>
-                <div className="mt-1 text-xs text-muted-foreground leading-snug">
-                  {s.l}
+                <div className="mt-1 text-xs sm:text-sm text-muted-foreground leading-snug">
+                  {m.label}
                 </div>
               </div>
             ))}
-          </motion.div>
-        </div>
-
-        {/* Right column: live dashboard */}
-        <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="relative"
-        >
-          <LiveDashboard />
-          <div className="pointer-events-none absolute -inset-x-8 -bottom-8 h-32 bg-gradient-to-t from-background to-transparent" />
+          </div>
         </motion.div>
       </div>
     </section>

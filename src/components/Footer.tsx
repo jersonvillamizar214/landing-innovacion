@@ -1,63 +1,57 @@
-import { Zap } from "lucide-react";
+import { navLinks } from "@/lib/data";
 
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-[var(--border)] py-12">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 grid sm:grid-cols-3 gap-8 items-start">
+    <footer className="border-t border-border py-14">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid sm:grid-cols-3 gap-10 items-start">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)]/15 ring-1 ring-[var(--accent)]/30">
-              <Zap className="h-4 w-4 text-[var(--accent)]" />
+          <div className="flex items-baseline gap-1.5">
+            <span className="font-display text-lg font-semibold tracking-tight">
+              COPOWER
             </span>
-            <span className="font-display text-lg font-semibold">
-              Copower<span className="text-[var(--accent)]">.</span>
-              <span className="text-[var(--muted-foreground)] text-sm font-mono ml-1">
-                I+D
-              </span>
+            <span className="text-muted-foreground text-xs font-mono tracking-wider">
+              I+D
             </span>
           </div>
-          <p className="mt-3 text-sm text-[var(--muted-foreground)] max-w-xs">
-            Área de Innovación y Desarrollo. Tecnología, energía y datos
-            integrados.
+          <p className="mt-3 text-sm text-muted-foreground max-w-xs leading-relaxed">
+            Área de Innovación y Desarrollo. Tecnología, energía y datos que se
+            demuestran.
           </p>
         </div>
 
         <div className="text-sm space-y-2">
-          <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]">
+          <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
             Contacto
           </div>
-          <p>innovacion@copower.com.co</p>
-          <p className="text-[var(--muted-foreground)]">Colombia · Latam</p>
+          <a
+            href="mailto:innovacion@copower.com.co"
+            className="block hover:text-accent transition-colors"
+          >
+            innovacion@copower.com.co
+          </a>
+          <p className="text-muted-foreground">Colombia · Latam</p>
         </div>
 
         <div className="text-sm space-y-2">
-          <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]">
-            Recursos
+          <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            Navegación
           </div>
-          <ul className="space-y-1.5 text-[var(--muted-foreground)]">
-            <li>
-              <a href="#capacidades" className="hover:text-foreground transition">
-                Capacidades
-              </a>
-            </li>
-            <li>
-              <a href="#laboratorios" className="hover:text-foreground transition">
-                Laboratorios IA
-              </a>
-            </li>
-            <li>
-              <a href="#casos" className="hover:text-foreground transition">
-                Casos
-              </a>
-            </li>
+          <ul className="space-y-1.5 text-muted-foreground">
+            {navLinks.slice(0, 4).map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="hover:text-foreground transition">
+                  {l.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
 
-      <div className="mt-10 max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--muted-foreground)] font-mono">
+      <div className="mt-12 max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground font-mono">
         <p>© {year} Copower · Todos los derechos reservados</p>
-        <p>v1.0 · build {process.env.NODE_ENV ?? "dev"}</p>
+        <p>Innovación y Desarrollo</p>
       </div>
     </footer>
   );

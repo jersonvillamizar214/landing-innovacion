@@ -1,0 +1,26 @@
+
+> landing-innovacion@0.1.0 dev
+> next dev
+
+[32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNext.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.20.164:3000
+✓ Ready in 1845ms
+⚠ Console Ninja Turbopack support is a PRO feature, [33mcurrently available to community users while in preview[0m
+
+○ Compiling / ...
+ GET / 200 in 7.7s (next.js: 7.0s, application-code: 698ms)
+ GET / 200 in 78ms (next.js: 4ms, application-code: 74ms)
+ GET / 200 in 276ms (next.js: 8ms, application-code: 268ms)
+✓ Compiled in 108ms
+ GET / 200 in 188ms (next.js: 105ms, application-code: 83ms)
+✓ Compiled in 117ms
+ GET / 200 in 245ms (next.js: 120ms, application-code: 125ms)
+ GET / 200 in 62ms (next.js: 8ms, application-code: 54ms)
+ GET / 200 in 272ms (next.js: 4ms, application-code: 268ms)
+✓ Compiled in 59ms
+ GET / 200 in 123ms (next.js: 66ms, application-code: 57ms)
+ GET / 200 in 272ms (next.js: 10ms, application-code: 262ms)
+✓ Compiled in 80ms
+ GET / 200 in 152ms (next.js: 92ms, application-code: 60ms)

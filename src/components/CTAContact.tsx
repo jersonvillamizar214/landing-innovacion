@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Mail, Send } from "lucide-react";
+import { ArrowRight, Send } from "lucide-react";
 
 export function CTAContact() {
   const [submitted, setSubmitted] = useState(false);
@@ -19,66 +19,72 @@ export function CTAContact() {
   return (
     <section
       id="contacto"
-      className="relative py-24 sm:py-32 border-y border-[var(--border)] overflow-hidden"
+      className="relative py-24 sm:py-32 border-t border-border"
     >
-      <div className="absolute inset-0 -z-10 bg-grid bg-radial-fade opacity-60" />
-      <div className="absolute left-1/2 top-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 h-[480px] w-[900px] rounded-full bg-[var(--accent)]/15 blur-3xl" />
-
-      <div className="max-w-3xl mx-auto px-5 sm:px-8 text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur px-3 py-1 text-xs font-mono text-[var(--muted-foreground)]">
-          <Mail className="h-3 w-3 text-[var(--accent)]" />
-          Hablemos
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+        <div>
+          <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+            <span className="rule w-8" />
+            Contacto
+          </div>
+          <h2 className="mt-5 font-display text-4xl sm:text-5xl font-semibold tracking-tight text-balance leading-[1.05]">
+            Cuéntanos tu reto.
+            <br />
+            <span className="text-accent">Respondemos en 24 horas.</span>
+          </h2>
+          <p className="mt-5 text-base sm:text-lg leading-relaxed text-muted-foreground text-pretty">
+            Un líder técnico revisa cada mensaje y te responde con una primera
+            aproximación al alcance, sin compromiso.
+          </p>
+          <div className="mt-8 space-y-1 text-sm">
+            <div className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+              Escríbenos directo
+            </div>
+            <a
+              href="mailto:innovacion@copower.com.co"
+              className="text-foreground hover:text-accent transition-colors"
+            >
+              innovacion@copower.com.co
+            </a>
+          </div>
         </div>
-        <h2 className="mt-5 font-display text-4xl sm:text-5xl font-semibold tracking-tight text-balance">
-          Cuéntanos tu reto.{" "}
-          <span className="bg-gradient-to-r from-[var(--accent)] to-[var(--renewable)] bg-clip-text text-transparent">
-            Volvemos en 24 horas.
-          </span>
-        </h2>
-        <p className="mt-5 text-[var(--muted-foreground)] text-pretty">
-          Comparte un par de detalles. Un líder técnico revisa cada mensaje y te
-          responde con una primera aproximación al alcance.
-        </p>
 
         {submitted ? (
-          <div className="mt-10 rounded-2xl border border-[var(--renewable)]/30 bg-[var(--renewable)]/5 px-6 py-8">
-            <div className="font-display text-xl font-semibold">
+          <div className="rounded-2xl border border-live/30 bg-live/5 px-6 py-10 text-center">
+            <div className="font-display text-2xl font-semibold">
               Mensaje recibido ✓
             </div>
-            <p className="mt-2 text-sm text-[var(--muted-foreground)]">
+            <p className="mt-2 text-sm text-muted-foreground">
               Te contactaremos en menos de 24 horas hábiles.
             </p>
           </div>
         ) : (
-          <form
-            onSubmit={onSubmit}
-            className="mt-10 grid sm:grid-cols-2 gap-3 text-left"
-          >
+          <form onSubmit={onSubmit} className="grid sm:grid-cols-2 gap-3">
             <input
               required
               name="nombre"
               placeholder="Nombre"
-              className="rounded-lg border border-[var(--border)] bg-[var(--card)]/70 px-4 py-3 text-sm placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+              className="rounded-lg border border-border bg-card px-4 py-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:border-accent transition-colors"
             />
             <input
               required
               name="empresa"
               placeholder="Empresa"
-              className="rounded-lg border border-[var(--border)] bg-[var(--card)]/70 px-4 py-3 text-sm placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+              className="rounded-lg border border-border bg-card px-4 py-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:border-accent transition-colors"
             />
             <input
               required
               type="email"
               name="email"
               placeholder="Email corporativo"
-              className="sm:col-span-2 rounded-lg border border-[var(--border)] bg-[var(--card)]/70 px-4 py-3 text-sm placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+              className="sm:col-span-2 rounded-lg border border-border bg-card px-4 py-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:border-accent transition-colors"
             />
             <textarea
               required
               name="mensaje"
               placeholder="Cuéntanos del proyecto: industria, objetivos, plazos…"
               rows={4}
-              className="sm:col-span-2 rounded-lg border border-[var(--border)] bg-[var(--card)]/70 px-4 py-3 text-sm placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--accent)] transition-colors resize-none"
+              className="sm:col-span-2 rounded-lg border border-border bg-card px-4 py-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:border-accent transition-colors resize-none"
             />
             <button
               type="submit"
@@ -97,9 +103,6 @@ export function CTAContact() {
                 </>
               )}
             </button>
-            <p className="sm:col-span-2 text-center text-[11px] text-[var(--muted-foreground)] font-mono">
-              o escríbenos directo a innovacion@copower.com.co
-            </p>
           </form>
         )}
       </div>

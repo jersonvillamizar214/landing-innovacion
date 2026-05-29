@@ -1,12 +1,13 @@
 import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/hero";
-import { Capabilities } from "@/components/Capabilities";
-import { AILabs } from "@/components/AILabs";
-import { Partners } from "@/components/Partners";
-import { Certifications } from "@/components/Certifications";
-import { LiveAnalytics } from "@/components/LiveAnalytics";
+import { Hero } from "@/components/Hero";
+import { About } from "@/components/About";
+import { Differentiators } from "@/components/Differentiators";
+import { Services } from "@/components/Services";
 import { CaseStudies } from "@/components/CaseStudies";
-import { Team } from "@/components/Team";
+import { Benefits } from "@/components/Benefits";
+import { Projects } from "@/components/Projects";
+import { Testimonials } from "@/components/Testimonials";
+import { Partners } from "@/components/Partners";
 import { CTAContact } from "@/components/CTAContact";
 import { Footer } from "@/components/Footer";
 
@@ -16,13 +17,14 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero />
-        <Capabilities />
-        <AILabs />
-        <Partners />
-        <Certifications />
-        <LiveAnalytics />
+        <About />
+        <Differentiators />
+        <Services />
         <CaseStudies />
-        <Team />
+        <Benefits />
+        <Projects />
+        <Testimonials />
+        <Partners />
         <CTAContact />
       </main>
       <Footer />
